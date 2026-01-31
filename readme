@@ -1,0 +1,62 @@
+ASSIGNMENT 5 REPORT
+
+Theoretical Background: Converting Network Traffic Data into Images for CNN-Based Attack Detection
+
+1. Objective
+The objective of Assignment 5 was to provide theoretical justification and documentation explaining:
+- Why and how network traffic data can be converted into images
+- How CNNs can be applied to non-visual cybersecurity data
+- The design decisions used in Assignment 4
+
+2. Why Convert Network Traffic into Images?
+Network traffic datasets are traditionally tabular. However, Many features are correlated (e.g., packet size, flow duration, byte counts), CNNs excel at learning local patterns and spatial correlations
+, Image-based learning allows automatic feature extraction, By converting feature vectors into 2D grids, CNNs can - Detect subtle attack signatures,Learn complex, non-linear feature interactions, Reduce dependence on manual feature engineering
+
+
+3. Feature-to-Pixel Mapping Strategy
+Each network flow record is treated as a vector:
+
+F = [f1, f2, f3, ..., fn]
+
+Steps:
+
+Normalize each feature to [0,1]
+Arrange features into a fixed-size matrix
+Interpret matrix values as pixel intensities
+
+This creates a grayscale image representation of a network flow.
+
+
+4. Advantages of Image-Based Representation
+Enables reuse of mature CNN architectures
+Robust to noise and feature scaling variations
+Improves generalization to unseen attacks
+Scales well to large datasets
+
+
+5. CNNs for Cybersecurity
+CNNs offer:
+Automatic hierarchical feature learning
+Spatial invariance
+Strong performance on high-dimensional inputs
+
+In this assignment, CNNs successfully distinguish between:
+Normal network behavior
+Distributed Denial-of-Service attack patterns
+
+
+6. Practical Considerations
+Image size selection balances information density and computation cost
+Class imbalance must be handled explicitly
+Disk I/O performance is a bottleneck on large image datasets
+
+
+7. Lessons Learned
+IDE tools are insufficient for inspecting very large datasets
+Chunked data processing is mandatory for reliability
+Proper directory structure is critical for deep learning pipelines
+CNNs are effective even for non-traditional image domains
+
+8. Assignment 5 Conclusion
+
+Assignment 5 demonstrated that converting network traffic into image representations is a viable and effective strategy for applying deep learning techniques to cybersecurity problems. The approach bridges structured data analysis and computer vision, enabling powerful detection models for modern network threats.
